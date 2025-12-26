@@ -1,0 +1,30 @@
+<form action="/blogPage/blog" method="post">
+    <input type="text" name="title" placeholder="title">
+    <input type="text" name="category" placeholder="category">
+    <input type="text" name="discription" placeholder="discription">
+    <input type="submit">
+</form>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Delete</th>
+        <th>Edit</th>
+    </tr>
+
+    <% data.forEach(el => { %>
+        <tr>
+            <td><%= el.title %></td>
+            <td><%= el.category %></td>
+            <td><%= el.discription %></td>
+            <td>
+                <a href="/blogPage/delete?id=<%= el._id %>">Delete</a>
+            </td>
+            <td>
+                <a href="/blogPage/edit?id=<%= el._id %>">Edit</a>
+            </td>
+        </tr>
+    <% }) %>
+</table>
